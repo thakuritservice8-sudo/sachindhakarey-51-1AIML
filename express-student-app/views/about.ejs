@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About | Express EJS App</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; background: #f4f6f8; }
+    nav { background: #333; padding: 12px; border-radius: 6px; margin-bottom: 20px; }
+    nav a { color: white; text-decoration: none; margin-right: 15px; font-weight: bold; }
+    .card { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="/">Home</a>
+    <a href="/notes">My Notes</a>
+    <a href="/about">About</a>
+  </nav>
+
+  <div class="card">
+    <h1>About This Project</h1>
+    <p>This app demonstrates:</p>
+    <ul>
+      <li><strong>GET /</strong> — Renders the Home view</li>
+      <li><strong>GET /about</strong> — Renders the About view</li>
+      <li><strong>GET /notes</strong> — Displays dynamic notes using EJS loops</li>
+      <li><strong>POST /add-note</strong> — Parses form data via <code>express.urlencoded()</code></li>
+      <li><strong>POST /delete-note</strong> — Removes an item by ID and redirects</li>
+    </ul>
+  </div>
+
+</body>
+</html>

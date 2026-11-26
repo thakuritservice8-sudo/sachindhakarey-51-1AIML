@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Home | Express EJS App</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; background: #f4f6f8; }
+    nav { background: #333; padding: 12px; border-radius: 6px; margin-bottom: 20px; }
+    nav a { color: white; text-decoration: none; margin-right: 15px; font-weight: bold; }
+    .card { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="/">Home</a>
+    <a href="/notes">My Notes</a>
+    <a href="/about">About</a>
+  </nav>
+
+  <div class="card">
+    <h1>Welcome, <%= studentName %>!</h1>
+    <p>This is a simple Express.js application using the <strong>EJS</strong> template engine.</p>
+    <p>You currently have <strong><%= totalNotes %></strong> saved notes.</p>
+    <a href="/notes">Go to Notes Manager →</a>
+  </div>
+
+</body>
+</html>
