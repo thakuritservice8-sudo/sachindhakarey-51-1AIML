@@ -1,0 +1,165 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f8;
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 20px;
+}
+
+.game-wrapper {
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.main-area {
+  display: flex;
+  gap: 25px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(10, 50px);
+  grid-template-rows: repeat(10, 50px);
+  border: 4px solid #333;
+  background: white;
+}
+
+.cell {
+  border: 1px solid #ccc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px;
+  font-size: 11px;
+  font-weight: bold;
+  position: relative;
+}
+
+.cell:nth-child(even) {
+  background-color: #eef5db;
+}
+
+.cell:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+.ladder-cell {
+  background-color: #d4edda !important;
+  color: #155724;
+}
+
+.snake-cell {
+  background-color: #f8d7da !important;
+  color: #721c24;
+}
+
+.tokens {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 4px;
+}
+
+.token {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.p1-token {
+  background-color: #e63946;
+}
+
+.p2-token {
+  background-color: #1d3557;
+}
+
+.controls {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  width: 260px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: left;
+}
+
+.dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.p1-dot { background-color: #e63946; }
+.p2-dot { background-color: #1d3557; }
+
+.dice-box {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.dice {
+  width: 50px;
+  height: 50px;
+  border: 2px solid #333;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: bold;
+  background: #fafafa;
+}
+
+button {
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  background-color: #2a9d8f;
+  color: white;
+}
+
+button:disabled {
+  background-color: #aaa;
+  cursor: not-allowed;
+}
+
+.reset-btn {
+  background-color: #6c757d;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.status {
+  font-weight: bold;
+  color: #222;
+  min-height: 20px;
+}
+
+.legend {
+  margin-top: 20px;
+  font-size: 12px;
+  color: #555;
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+}
+
+.legend h4 {
+  margin: 0 0 6px 0;
+}

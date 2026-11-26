@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake & Ladder Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="game-wrapper">
+    <h1>Snake & Ladder</h1>
+
+    <div class="main-area">
+      <div id="board" class="board"></div>
+
+      <div class="controls">
+        <div class="player-info">
+          <p><span class="dot p1-dot"></span> Player 1 (Red): <strong id="p1Pos">0</strong></p>
+          <p><span class="dot p2-dot"></span> Player 2 (Blue): <strong id="p2Pos">0</strong></p>
+        </div>
+
+        <div class="dice-box">
+          <div id="diceDisplay" class="dice">🎲</div>
+          <button id="rollBtn" onclick="rollDice()">Roll Dice</button>
+        </div>
+
+        <p id="statusMsg" class="status">Player 1's Turn</p>
+        <button class="reset-btn" onclick="resetGame()">Restart Game</button>
+
+        <div class="legend">
+          <h4>Snakes & Ladders</h4>
+          <p>🪜 <b>Ladders:</b> 4→14, 9→31, 20→38, 28→84, 40→59, 63→81, 71→91</p>
+          <p>🐍 <b>Snakes:</b> 17→7, 54→34, 62→19, 64→60, 87→24, 93→73, 99→78</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
