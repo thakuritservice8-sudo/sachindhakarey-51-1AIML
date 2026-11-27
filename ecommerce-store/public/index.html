@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopSphere | E-Commerce Platform</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">ShopSphere</div>
+      <nav class="nav-tabs">
+        <button type="button" class="tab-btn active" data-view="shop">Storefront</button>
+        <button type="button" class="tab-btn" data-view="orders">
+          Successful Orders (<span id="orderCountBadge">0</span>)
+        </button>
+        <button type="button" class="tab-btn" data-view="seller">Seller Master Panel</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <div id="globalBanner" class="banner hidden" role="status"></div>
+
+    <section id="shopView" class="view active">
+      <div class="shop-grid">
+        <div>
+          <div class="section-head">
+            <h2>All Products</h2>
+            <span id="catalogSummary" class="muted"></span>
+          </div>
+          <div id="productsList" class="products-grid"></div>
+        </div>
+
+        <aside class="cart-panel">
+          <h2>Shopping Cart (<span id="cartCount">0</span>)</h2>
+          <div id="cartItems" class="cart-items"></div>
+
+          <div class="cart-total-row">
+            <span>Total</span>
+            <strong id="cartTotal">₹0</strong>
+          </div>
+
+          <form id="checkoutForm" class="checkout-form">
+            <h3>Payment & Checkout</h3>
+            <label>
+              Full Name
+              <input type="text" id="custName" placeholder="Customer name" required />
+            </label>
+            <label>
+              Email
+              <input type="email" id="custEmail" placeholder="customer@example.com" required />
+            </label>
+            <label>
+              Payment Method
+              <select id="paymentMethod">
+                <option value="Card">Credit / Debit Card</option>
+                <option value="UPI">UPI</option>
+                <option value="NetBanking">Net Banking</option>
+              </select>
+            </label>
+            <label>
+              Card Number (16 digits)
+              <input type="text" id="cardNumber" maxlength="19" placeholder="4242 4242 4242 4242" required />
+            </label>
+            <div class="two-small">
+              <label>
+                Expiry (MM/YY)
+                <input type="text" id="cardExpiry" maxlength="5" placeholder="12/28" required />
+              </label>
+              <label>
+                CVV
+                <input type="password" id="cardCvv" maxlength="4" placeholder="123" required />
+              </label>
+            </div>
+            <button type="submit" id="payBtn" class="btn btn-primary full-width">
+              Pay & Place Order
+            </button>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <section id="ordersView" class="view">
+      <div class="section-head">
+        <h2>Successful Orders</h2>
+        <span class="muted">Confirmed & paid customer orders</span>
+      </div>
+      <div id="ordersList" class="orders-list"></div>
+    </section>
+
+    <section id="sellerView" class="view">
+      <div class="seller-grid">
+        <div class="card">
+          <h2 id="sellerFormTitle">Add New Product</h2>
+          <form id="sellerProductForm" class="stack-form">
+            <input type="hidden" id="editProductId" />
+            <label>
+              Product Name
+              <input type="text" id="prodName" placeholder="e.g., 4K Webcam" required />
+            </label>
+            <label>
+              Category
+              <input type="text" id="prodCategory" placeholder="e.g., Peripherals" required />
+            </label>
+            <div class="two-small">
+              <label>
+                Price (₹)
+                <input type="number" id="prodPrice" min="1" step="0.01" placeholder="2999" required />
+              </label>
+              <label>
+                Stock Quantity
+                <input type="number" id="prodStock" min="0" step="1" placeholder="10" required />
+              </label>
+            </div>
+            <label>
+              Image URL (optional)
+              <input type="text" id="prodImage" placeholder="https://... or leave blank for auto image" />
+            </label>
+            <label>
+              Description
+              <textarea id="prodDescription" rows="3" placeholder="Short product description" required></textarea>
+            </label>
+            <div class="form-actions">
+              <button type="submit" id="saveProductBtn" class="btn btn-primary">Save Product</button>
+              <button type="button" id="cancelEditBtn" class="btn btn-secondary hidden">Cancel Edit</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Inventory Management</h2>
+          <div class="table-wrap">
+            <table class="inventory-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Image & Product</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="sellerInventoryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
